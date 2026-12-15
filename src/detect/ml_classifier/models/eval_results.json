@@ -1,0 +1,1751 @@
+{
+  "accuracy": 0.9949,
+  "f1_macro": 0.9394,
+  "cv_mean": 0.943,
+  "cv_std": 0.0058,
+  "confusion_matrix": [
+    [
+      62057,
+      22,
+      302
+    ],
+    [
+      2,
+      66,
+      2
+    ],
+    [
+      53,
+      0,
+      12496
+    ]
+  ],
+  "feature_importance": {
+    "Fwd Packet Length Mean": 0.1148,
+    "Total Length of Fwd Packets": 0.109,
+    "Bwd Packet Length Mean": 0.1082,
+    "Bwd Packet Length Max": 0.0874,
+    "Total Length of Bwd Packets": 0.0699,
+    "Max Packet Length": 0.0618,
+    "Fwd Packet Length Max": 0.0466,
+    "Bwd Packets/s": 0.0451,
+    "Bwd Packet Length Min": 0.0449,
+    "Fwd Packet Length Min": 0.0385,
+    "Flow IAT Max": 0.0373,
+    "Total Backward Packets": 0.0326,
+    "Flow Duration": 0.0325,
+    "Flow IAT Mean": 0.0318,
+    "Fwd Packets/s": 0.0287,
+    "Total Fwd Packets": 0.0276,
+    "Min Packet Length": 0.0245,
+    "Flow IAT Min": 0.0224,
+    "Flow Packets/s": 0.0199,
+    "Flow Bytes/s": 0.0119,
+    "Down/Up Ratio": 0.0048
+  },
+  "class_report": {
+    "Low": {
+      "precision": 0.9991145028335909,
+      "recall": 0.9948061108350299,
+      "f1-score": 0.9969556521250191,
+      "support": 62381.0
+    },
+    "Medium": {
+      "precision": 0.75,
+      "recall": 0.9428571428571428,
+      "f1-score": 0.8354430379746836,
+      "support": 70.0
+    },
+    "High": {
+      "precision": 0.97625,
+      "recall": 0.9957765559008686,
+      "f1-score": 0.9859166042052941,
+      "support": 12549.0
+    },
+    "accuracy": 0.99492,
+    "macro avg": {
+      "precision": 0.9084548342778636,
+      "recall": 0.9778132698643471,
+      "f1-score": 0.9394384314349989,
+      "support": 75000.0
+    },
+    "weighted avg": {
+      "precision": 0.9950563073501631,
+      "recall": 0.99492,
+      "f1-score": 0.9949578535205504,
+      "support": 75000.0
+    }
+  },
+  "roc": {
+    "curves": {
+      "Low": {
+        "auc": 0.9998,
+        "fpr": [
+          0.0,
+          1e-05,
+          1.2e-05,
+          1.3e-05,
+          1.5e-05,
+          1.8e-05,
+          2.1e-05,
+          2.4e-05,
+          2.8e-05,
+          3.2e-05,
+          3.7e-05,
+          4.3e-05,
+          5e-05,
+          5.7e-05,
+          6.6e-05,
+          7.7e-05,
+          8.9e-05,
+          0.000103,
+          0.000119,
+          0.000138,
+          0.000159,
+          0.000184,
+          0.000213,
+          0.000247,
+          0.000286,
+          0.00033,
+          0.000382,
+          0.000442,
+          0.000512,
+          0.000592,
+          0.000685,
+          0.000792,
+          0.000916,
+          0.00106,
+          0.001226,
+          0.001419,
+          0.001641,
+          0.001899,
+          0.002197,
+          0.002541,
+          0.00294,
+          0.003401,
+          0.003935,
+          0.004552,
+          0.005266,
+          0.006093,
+          0.007049,
+          0.008154,
+          0.009434,
+          0.010914,
+          0.012626,
+          0.014607,
+          0.016898,
+          0.01955,
+          0.022617,
+          0.026165,
+          0.03027,
+          0.035019,
+          0.040513,
+          0.046869,
+          0.054222,
+          0.062729,
+          0.07257,
+          0.083956,
+          0.097127,
+          0.112365,
+          0.129994,
+          0.150389,
+          0.173983,
+          0.201279,
+          0.232857,
+          0.269389,
+          0.311653,
+          0.360547,
+          0.417112,
+          0.482552,
+          0.558259,
+          0.645842,
+          0.747167,
+          0.864388,
+          1.0
+        ],
+        "tpr": [
+          0.6469,
+          0.647,
+          0.647,
+          0.647,
+          0.647,
+          0.6471,
+          0.6471,
+          0.6471,
+          0.6472,
+          0.6472,
+          0.6473,
+          0.6473,
+          0.6474,
+          0.6475,
+          0.6475,
+          0.6476,
+          0.8497,
+          0.8497,
+          0.8497,
+          0.8497,
+          0.9089,
+          0.9089,
+          0.9089,
+          0.9399,
+          0.94,
+          0.9511,
+          0.9511,
+          0.9613,
+          0.9703,
+          0.9718,
+          0.9721,
+          0.9723,
+          0.9805,
+          0.9821,
+          0.9823,
+          0.9859,
+          0.9887,
+          0.9901,
+          0.9916,
+          0.9924,
+          0.9933,
+          0.9938,
+          0.9944,
+          0.995,
+          0.9953,
+          0.9955,
+          0.996,
+          0.9963,
+          0.9965,
+          0.9968,
+          0.9972,
+          0.9977,
+          0.9983,
+          0.9986,
+          0.9987,
+          0.9989,
+          0.999,
+          0.9992,
+          0.9994,
+          0.9996,
+          0.9997,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "Medium": {
+        "auc": 0.9854,
+        "fpr": [
+          0.0,
+          1e-05,
+          1.2e-05,
+          1.3e-05,
+          1.5e-05,
+          1.8e-05,
+          2.1e-05,
+          2.4e-05,
+          2.8e-05,
+          3.2e-05,
+          3.7e-05,
+          4.3e-05,
+          5e-05,
+          5.7e-05,
+          6.6e-05,
+          7.7e-05,
+          8.9e-05,
+          0.000103,
+          0.000119,
+          0.000138,
+          0.000159,
+          0.000184,
+          0.000213,
+          0.000247,
+          0.000286,
+          0.00033,
+          0.000382,
+          0.000442,
+          0.000512,
+          0.000592,
+          0.000685,
+          0.000792,
+          0.000916,
+          0.00106,
+          0.001226,
+          0.001419,
+          0.001641,
+          0.001899,
+          0.002197,
+          0.002541,
+          0.00294,
+          0.003401,
+          0.003935,
+          0.004552,
+          0.005266,
+          0.006093,
+          0.007049,
+          0.008154,
+          0.009434,
+          0.010914,
+          0.012626,
+          0.014607,
+          0.016898,
+          0.01955,
+          0.022617,
+          0.026165,
+          0.03027,
+          0.035019,
+          0.040513,
+          0.046869,
+          0.054222,
+          0.062729,
+          0.07257,
+          0.083956,
+          0.097127,
+          0.112365,
+          0.129994,
+          0.150389,
+          0.173983,
+          0.201279,
+          0.232857,
+          0.269389,
+          0.311653,
+          0.360547,
+          0.417112,
+          0.482552,
+          0.558259,
+          0.645842,
+          0.747167,
+          0.864388,
+          1.0
+        ],
+        "tpr": [
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4429,
+          0.4714,
+          0.4714,
+          0.6714,
+          0.7429,
+          0.7429,
+          0.7714,
+          0.7714,
+          0.7714,
+          0.8,
+          0.8,
+          0.8714,
+          0.9,
+          0.9429,
+          0.9429,
+          0.9429,
+          0.9429,
+          0.9571,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9714,
+          0.9715,
+          0.9716,
+          0.9716,
+          0.9717,
+          0.9719,
+          0.972,
+          0.9722,
+          0.9723,
+          0.9726,
+          0.9728,
+          0.9731,
+          0.9734,
+          0.9738,
+          0.9742,
+          0.9748,
+          0.9754,
+          0.976,
+          0.9768,
+          0.9777,
+          0.9788,
+          0.98,
+          0.9814,
+          0.9831,
+          0.985,
+          0.9872,
+          0.9897,
+          0.9927,
+          0.9961,
+          1.0
+        ]
+      },
+      "High": {
+        "auc": 0.9998,
+        "fpr": [
+          0.0,
+          1e-05,
+          1.2e-05,
+          1.3e-05,
+          1.5e-05,
+          1.8e-05,
+          2.1e-05,
+          2.4e-05,
+          2.8e-05,
+          3.2e-05,
+          3.7e-05,
+          4.3e-05,
+          5e-05,
+          5.7e-05,
+          6.6e-05,
+          7.7e-05,
+          8.9e-05,
+          0.000103,
+          0.000119,
+          0.000138,
+          0.000159,
+          0.000184,
+          0.000213,
+          0.000247,
+          0.000286,
+          0.00033,
+          0.000382,
+          0.000442,
+          0.000512,
+          0.000592,
+          0.000685,
+          0.000792,
+          0.000916,
+          0.00106,
+          0.001226,
+          0.001419,
+          0.001641,
+          0.001899,
+          0.002197,
+          0.002541,
+          0.00294,
+          0.003401,
+          0.003935,
+          0.004552,
+          0.005266,
+          0.006093,
+          0.007049,
+          0.008154,
+          0.009434,
+          0.010914,
+          0.012626,
+          0.014607,
+          0.016898,
+          0.01955,
+          0.022617,
+          0.026165,
+          0.03027,
+          0.035019,
+          0.040513,
+          0.046869,
+          0.054222,
+          0.062729,
+          0.07257,
+          0.083956,
+          0.097127,
+          0.112365,
+          0.129994,
+          0.150389,
+          0.173983,
+          0.201279,
+          0.232857,
+          0.269389,
+          0.311653,
+          0.360547,
+          0.417112,
+          0.482552,
+          0.558259,
+          0.645842,
+          0.747167,
+          0.864388,
+          1.0
+        ],
+        "tpr": [
+          0.9148,
+          0.9165,
+          0.9168,
+          0.9171,
+          0.9174,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9362,
+          0.9375,
+          0.9376,
+          0.9377,
+          0.9378,
+          0.9412,
+          0.9418,
+          0.9422,
+          0.9422,
+          0.9422,
+          0.9512,
+          0.952,
+          0.9543,
+          0.9559,
+          0.9573,
+          0.9598,
+          0.9607,
+          0.9637,
+          0.9672,
+          0.9709,
+          0.9765,
+          0.979,
+          0.982,
+          0.9838,
+          0.9842,
+          0.9864,
+          0.9872,
+          0.9898,
+          0.9918,
+          0.9941,
+          0.9955,
+          0.9962,
+          0.9971,
+          0.9977,
+          0.998,
+          0.9983,
+          0.9984,
+          0.9986,
+          0.9986,
+          0.999,
+          0.9992,
+          0.9992,
+          0.9993,
+          0.9994,
+          0.9994,
+          0.9996,
+          0.9997,
+          0.9997,
+          0.9998,
+          0.9998,
+          0.9998,
+          0.9998,
+          0.9998,
+          0.9998,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          0.9999,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "macro_auc": 0.995
+  },
+  "tuning": {
+    "method": "fixed settings selected on fresh lab validation sessions (MODEL_IMPROVEMENT_20261114.md)",
+    "n_iter": 0,
+    "cv": 3,
+    "rows": 226867,
+    "scoring": "f1_macro (validation folds keep the natural class mix)",
+    "space": null,
+    "best_params": {
+      "n_estimators": 100,
+      "max_depth": 15,
+      "min_samples_split": 2,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    },
+    "tuned_selected": true,
+    "best_cv_f1": 0.943,
+    "default_cv_f1": 0.943,
+    "trials": [],
+    "seconds": 10.8
+  },
+  "smote": {
+    "used": false,
+    "basis": "CV",
+    "class_weights": {
+      "accuracy": 0.9943,
+      "precision": 0.9166,
+      "recall": 0.9743,
+      "f1_macro": 0.943,
+      "medium_precision": 0.7778,
+      "medium_recall": 0.9333,
+      "medium_f1": 0.8485,
+      "high_recall": 0.9952,
+      "roc_auc": 0.999,
+      "fold_f1": [
+        0.9469,
+        0.9473,
+        0.9349
+      ],
+      "fit_s": 3.2
+    },
+    "smote": null,
+    "seconds": 0.0
+  },
+  "attack_types": {
+    "types": [
+      "PortScan",
+      "Infiltration",
+      "Brute Force",
+      "DoS",
+      "DDoS",
+      "Web Attack",
+      "Bot"
+    ],
+    "accuracy": 0.9948,
+    "f1_macro": 0.9186,
+    "per_type": {
+      "PortScan": {
+        "precision": 0.9851,
+        "recall": 0.9565,
+        "f1": 0.9706,
+        "support": 69,
+        "train": 206
+      },
+      "Infiltration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1,
+        "train": 35
+      },
+      "Brute Force": {
+        "precision": 1.0,
+        "recall": 0.8722,
+        "f1": 0.9317,
+        "support": 399,
+        "train": 1218
+      },
+      "DoS": {
+        "precision": 0.9994,
+        "recall": 0.9989,
+        "f1": 0.9992,
+        "support": 7250,
+        "train": 21748
+      },
+      "DDoS": {
+        "precision": 0.9998,
+        "recall": 0.9994,
+        "f1": 0.9996,
+        "support": 4820,
+        "train": 14503
+      },
+      "Web Attack": {
+        "precision": 0.3804,
+        "recall": 1.0,
+        "f1": 0.5512,
+        "support": 35,
+        "train": 643
+      },
+      "Bot": {
+        "precision": 0.9574,
+        "recall": 1.0,
+        "f1": 0.9783,
+        "support": 45,
+        "train": 1293
+      }
+    },
+    "test_attacks": 12619,
+    "rare_extra": 1752,
+    "extra_attack_train_rows": 51,
+    "end_to_end": {
+      "flagged": 12888,
+      "correct": 0.9704,
+      "benign_flagged": 324,
+      "all_attack_support": 12619,
+      "all_attack_correct_type_recall": 0.9910452492273556,
+      "missed_by_risk_gate": 55
+    },
+    "confusion": [
+      [
+        66,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        348,
+        0,
+        0,
+        51,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        7242,
+        1,
+        6,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        4817,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        35,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        45
+      ]
+    ]
+  },
+  "evaluation_protocol": "Deduplicated CIC-IDS2017 \u2192 natural random sample \u2192 stratified 75/25 split; the 25% test set keeps the natural class mix and is used once. Training only is enriched with every unique Medium flow outside the sample. Tuning, model choice and balancing use stratified CV on the training rows (validation folds keep the natural mix); the scaler is refitted inside each CV fold on its training rows only, so no validation leakage.",
+  "validation": {
+    "selected": {
+      "accuracy": 0.9943,
+      "precision": 0.9166,
+      "recall": 0.9743,
+      "f1_macro": 0.943,
+      "medium_precision": 0.7778,
+      "medium_recall": 0.9333,
+      "medium_f1": 0.8485,
+      "high_recall": 0.9952,
+      "roc_auc": 0.999,
+      "fold_f1": [
+        0.9469,
+        0.9473,
+        0.9349
+      ],
+      "fit_s": 3.2
+    },
+    "previous_pipeline": null,
+    "checks": null,
+    "not_worse_than_previous": true
+  },
+  "test_metrics": {
+    "accuracy": 0.9949,
+    "precision": 0.9085,
+    "recall": 0.9778,
+    "f1_macro": 0.9394,
+    "medium_precision": 0.75,
+    "medium_recall": 0.9429,
+    "medium_f1": 0.8354,
+    "high_recall": 0.9958,
+    "roc_auc": 0.995
+  },
+  "previous_test": {
+    "f1_macro": 0.9394,
+    "medium_precision": 0.75,
+    "medium_recall": 0.9428571428571428,
+    "medium_f1": 0.8354430379746836,
+    "high_recall": 0.9957765559008686,
+    "roc_auc": 0.995,
+    "trained_at": "2026-11-15 06:04:13"
+  },
+  "distribution": {
+    "unique_dataset": {
+      "Low": 1645500,
+      "Medium": 1961,
+      "High": 333224
+    },
+    "natural_sample": {
+      "Low": 249524,
+      "Medium": 280,
+      "High": 50196
+    },
+    "test_untouched": {
+      "Low": 62381,
+      "Medium": 70,
+      "High": 12549
+    },
+    "train_before_enrichment": {
+      "Low": 187143,
+      "Medium": 210,
+      "High": 37647
+    },
+    "added_medium": {
+      "Low": 0,
+      "Medium": 0,
+      "High": 0
+    },
+    "rare_cic_train": {
+      "Low": 0,
+      "Medium": 31,
+      "High": 1721
+    },
+    "extra_lab_train": {
+      "Low": 64,
+      "Medium": 0,
+      "High": 51
+    },
+    "train_after_enrichment": {
+      "Low": 187207,
+      "Medium": 241,
+      "High": 39419
+    }
+  },
+  "portscan_check": {
+    "unique_flows": 1925,
+    "near_identical_groups": 1744,
+    "largest_group_share": 0.0042,
+    "top10_groups_share": 0.0249,
+    "probe_like_share": 0.6083,
+    "under_1ms_share": 0.6831,
+    "note": "All CIC-IDS2017 PortScan traffic comes from one scanning session (one attacker host, Friday afternoon). After deduplication the flows are not exact copies, but most are tiny 1-2 packet probes from the same tool and host, so the Medium class has low diversity: results may not generalise to other scanners, slower scans or different networks."
+  },
+  "extra_dataset": {
+    "train_rows": 115,
+    "train_distribution": {
+      "Low": 64,
+      "Medium": 0,
+      "High": 51
+    },
+    "file": "src\\detect\\ml_classifier\\data\\extra_dataset.csv",
+    "val": {
+      "n": 47,
+      "per_type": {
+        "Benign": {
+          "n": 25,
+          "risk_correct": 22,
+          "risk_and_type_correct": 22
+        },
+        "Brute Force": {
+          "n": 18,
+          "risk_correct": 18,
+          "risk_and_type_correct": 18
+        },
+        "Web Attack": {
+          "n": 3,
+          "risk_correct": 3,
+          "risk_and_type_correct": 3
+        },
+        "Heartbleed": {
+          "n": 1,
+          "risk_correct": 1,
+          "risk_and_type_correct": 1
+        }
+      },
+      "benign_fpr": 0.12,
+      "high_recall": 1.0,
+      "all_correct": 44,
+      "attack_n": 22,
+      "flows": [
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "benign_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "benign_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_tls",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_tls",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "heartbleed",
+          "expected": "High / Heartbleed",
+          "predicted": "High / Heartbleed",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "High / Brute Force",
+          "ok": false
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "High / Brute Force",
+          "ok": false
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "High / Brute Force",
+          "ok": false
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "key_login:key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "key_login:key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        }
+      ]
+    },
+    "test": {
+      "n": 56,
+      "per_type": {
+        "Benign": {
+          "n": 28,
+          "risk_correct": 27,
+          "risk_and_type_correct": 27
+        },
+        "Brute Force": {
+          "n": 23,
+          "risk_correct": 22,
+          "risk_and_type_correct": 22
+        },
+        "Web Attack": {
+          "n": 3,
+          "risk_correct": 3,
+          "risk_and_type_correct": 3
+        },
+        "Heartbleed": {
+          "n": 2,
+          "risk_correct": 2,
+          "risk_and_type_correct": 2
+        }
+      },
+      "benign_fpr": 0.0357,
+      "high_recall": 0.9643,
+      "all_correct": 54,
+      "attack_n": 28,
+      "flows": [
+        {
+          "source": "ssh_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "benign",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "password_guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "benign_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "ssh_lab",
+          "scenario": "benign_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_tls",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "heartbleed",
+          "expected": "High / Heartbleed",
+          "predicted": "High / Heartbleed",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "sql_injection",
+          "expected": "High / Web Attack",
+          "predicted": "High / Web Attack",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_tls",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_tls",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "benign_http",
+          "expected": "Low / Benign",
+          "predicted": "High / Web Attack",
+          "ok": false
+        },
+        {
+          "source": "adaptation_lab",
+          "scenario": "heartbleed",
+          "expected": "High / Heartbleed",
+          "predicted": "High / Heartbleed",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "key_login:key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "Low / Benign",
+          "ok": false
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "ncrack:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "key_login:key_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "medusa:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "openssh:guessing",
+          "expected": "High / Brute Force",
+          "predicted": "High / Brute Force",
+          "ok": true
+        },
+        {
+          "source": "shortssh_lab",
+          "scenario": "hydra:failed_login",
+          "expected": "Low / Benign",
+          "predicted": "Low / Benign",
+          "ok": true
+        }
+      ]
+    },
+    "limitation": "One VMware lab, related configurations and small supports \u2014 indicative, NOT statistical generalisation evidence."
+  },
+  "dataset_size": 300000,
+  "duplicates_removed": 850058,
+  "dataset_before_dedup": 2830743,
+  "train_size": 226867,
+  "test_size": 75000,
+  "medium_added": 0,
+  "rare_cic_train_size": 1752,
+  "extra_train_size": 115,
+  "feature_cols": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Down/Up Ratio"
+  ],
+  "dataset_name": "CIC-IDS2017 + extra dataset",
+  "dataset_key": "cicids",
+  "model_name": "Random Forest",
+  "comparison": [
+    {
+      "algorithm": "Decision Tree",
+      "accuracy": 0.93,
+      "precision": 0.6109,
+      "recall": 0.9445,
+      "f1_macro": 0.6619,
+      "medium_f1": 0.1892,
+      "high_recall": 0.9921,
+      "roc_auc": 0.9859,
+      "train_s": 3.37,
+      "predict_ms_per_1k": null,
+      "selected": false,
+      "basis": "3-fold CV on training"
+    },
+    {
+      "algorithm": "Random Forest",
+      "accuracy": 0.9943,
+      "precision": 0.9166,
+      "recall": 0.9743,
+      "f1_macro": 0.943,
+      "medium_f1": 0.8485,
+      "high_recall": 0.9952,
+      "roc_auc": 0.999,
+      "train_s": 9.88,
+      "predict_ms_per_1k": null,
+      "selected": true,
+      "basis": "3-fold CV on training",
+      "deployed": {
+        "accuracy": 0.9943,
+        "precision": 0.9166,
+        "recall": 0.9743,
+        "f1_macro": 0.943,
+        "medium_f1": 0.8485,
+        "high_recall": 0.9952,
+        "roc_auc": 0.999
+      },
+      "untuned_f1_macro": 0.943
+    },
+    {
+      "algorithm": "XGBoost",
+      "accuracy": 0.9939,
+      "precision": 0.9082,
+      "recall": 0.9805,
+      "f1_macro": 0.9405,
+      "medium_f1": 0.8421,
+      "high_recall": 0.9955,
+      "roc_auc": 0.9998,
+      "train_s": 3.45,
+      "predict_ms_per_1k": null,
+      "selected": false,
+      "basis": "3-fold CV on training"
+    }
+  ],
+  "trained_at": "2026-11-28 21:56:20",
+  "training_s": 90.5
+}

@@ -1,0 +1,39 @@
+<!-- Explainable AI page (sidebar: Detect) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-xai">
+      <!-- which IP + a one-line summary of it -->
+      <div class="card xai-bar">
+        <label class="xai-pick"><span>IP</span><select class="settings-input" id="xai-ip"></select></label>
+        <div class="xai-chips" id="xai-chips"></div>
+      </div>
+
+      <div class="xai-row">
+        <!-- the explanation of one flow -->
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title" id="xai-title">Why this rating?</div><div class="card-sub" id="xai-sub">Select an IP</div></div>
+            <span class="has-pop xai-how-wrap" id="xai-how-wrap"><button type="button" class="xai-how" id="xai-how" aria-expanded="false" aria-haspopup="dialog" aria-controls="xai-how-text">How it works <svg class="ic"><use href="#i-bulb"/></svg></button>
+              <div class="pop xai-how-pop" id="xai-how-text" role="dialog" aria-label="How it works">Select a flow to see how its rating was worked out.</div></span>
+          </div>
+          <!-- 1. the answer in one sentence -->
+          <p class="xai-verdict" id="xai-verdict"></p>
+          <!-- 2. the main reasons, in plain words -->
+          <div class="xai-sec-h"><span id="xai-sec-title">Main reasons</span><div class="xai-flow-actions"><button type="button" class="xai-more xai-all-btn" id="xai-all">See all features</button><button type="button" class="xai-more" id="xai-pcap" disabled>PCAP unavailable</button></div></div>
+          <div class="xai-reasons" id="xai-reasons"></div>
+          <!-- 3. every feature, for anyone who wants the detail (same heading row, button on the right) -->
+          <div class="xai-detail" id="xai-detail" hidden>
+            <div class="xai-cols"><span>Feature</span><span>Value</span>
+              <span class="legend" id="xai-legend"><span><i class="sw" id="xai-sw-for"></i>toward</span><span><i class="sw xai-sw-against"></i>against</span></span>
+              <span id="xai-eff">Effect</span></div>
+            <div class="xai-bars" id="xai-chart"></div>
+          </div>
+        </div>
+        <!-- pick which flow to explain -->
+        <div class="card xai-flows-card">
+          <div class="card-header"><div><div class="card-title">Flows from this IP</div><div class="card-sub" id="xai-flows-sub">Click one to explain it</div></div></div>
+          <div class="xai-flow-table">
+            <div class="xai-fhead"><span>Time</span><span>Port</span><span title="Confidence in the saved risk label">Risk confidence</span><span>Risk</span><span>Attack type</span><span title="Confidence in the saved attack-type label">Attack confidence</span></div>
+            <div class="xai-flows" id="xai-flows"></div>
+          </div>
+        </div>
+      </div>
+    </div>

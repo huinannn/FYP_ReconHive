@@ -1,0 +1,160 @@
+<!-- Settings page (sidebar: Settings) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-settings">
+      <div class="set-layout">
+        <!-- left: one link per section -->
+        <nav class="set-nav" aria-label="Settings sections">
+          <div class="set-nav-group">Preferences</div>
+          <button type="button" class="set-nav-item" data-sec="display">Display</button>
+          <div class="set-nav-group">Alerts</div>
+          <button type="button" class="set-nav-item" data-sec="notifications">Notifications</button>
+          <div class="set-nav-group">Integrations</div>
+          <button type="button" class="set-nav-item" data-sec="reputation">IP reputation</button>
+          <div class="set-nav-group">System</div>
+          <button type="button" class="set-nav-item" data-sec="health">Resources &amp; runtime</button>
+          <button type="button" class="set-nav-item" data-sec="modules">Modules</button>
+        </nav>
+
+        <!-- right: the chosen section -->
+        <div class="set-main">
+          <section class="set-sec" data-sec="display">
+            <h2 class="set-title">Display</h2>
+            <p class="set-lead">Manage dashboard appearance and data refresh settings.</p>
+            <div class="set-label">Appearance</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-sun"/></svg></span>
+              <div class="set-txt"><b>Theme</b><span>Choose light, dark, or system theme.</span></div>
+              <select class="settings-input set-select" id="sel-theme" aria-label="Theme">
+                <option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option>
+              </select>
+            </div>
+            </div>
+            <div class="set-label">Investigation console</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-term"/></svg></span>
+              <div class="set-txt"><b>Console window</b><span>Title bar style of the &gt;_ console.</span></div>
+              <select class="settings-input set-select" id="sel-console" aria-label="Console window style">
+                <option value="mac">macOS</option><option value="windows">Windows</option>
+              </select>
+            </div>
+            </div>
+            <div class="set-label">Live updates</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+              <div class="set-txt"><b>Refresh interval</b><span>How often the dashboard checks for new data.</span></div>
+              <select class="settings-input set-select" id="sel-refresh" aria-label="Refresh interval">
+                <option value="2000">Every 2 seconds</option><option value="3000">Every 3 seconds</option><option value="5000">Every 5 seconds</option><option value="10000">Every 10 seconds</option>
+              </select>
+            </div>
+            </div>
+          </section>
+
+          <section class="set-sec" data-sec="notifications">
+            <h2 class="set-title">Notifications</h2>
+            <p class="set-lead">Manage dashboard and email notifications for security alerts.</p>
+            <div class="set-label">Alert channels</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-bell"/></svg></span>
+              <div class="set-txt"><b>Dashboard pop-up</b><span>Show pop-up notifications for new High and Medium risk alerts.</span></div>
+              <label class="toggle"><input type="checkbox" id="tg-popup"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-mail"/></svg></span>
+              <div class="set-txt"><b>Email alerts</b><span>Enable standard High-risk flow emails and separate honeypot containment success/failure notifications.</span></div>
+              <label class="toggle"><input type="checkbox" id="tg-email2"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            </div>
+            <div class="set-label">Email delivery</div>
+            <div class="set-group">
+            <div class="set-opt set-opt-field">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>
+              <div class="set-txt"><b>Recipient</b><span>Email address for receiving alerts and reports.</span></div>
+              <input class="settings-input" id="in-email" type="email" placeholder="admin@example.com" autocomplete="email">
+              <div class="set-err" id="err-email" hidden></div>
+            </div>
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-connection"/></svg></span>
+              <div class="set-txt"><b>Email service</b><span id="email-conn-desc">Checking…</span></div>
+              <span class="badge" id="email-conn">–</span>
+            </div>
+            <div class="set-opt set-opt-field">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-threshold"/></svg></span>
+              <div class="set-txt"><b>High-risk email minimum score</b><span>Minimum risk score required to send a High-Risk email alert (0–100). Honeypot redirection emails are sent regardless of this threshold.</span></div>
+              <input class="settings-input set-num" id="in-threshold2" type="number" min="0" max="100" step="1">
+              <div class="set-err" id="err-threshold" hidden></div>
+            </div>
+            </div>
+            <div class="set-foot">
+              <button class="btn btn-ghost btn-sm set-btn" id="btn-test-email">Send test email</button>
+              <button class="btn btn-ghost btn-sm set-btn" id="btn-save-email">Save changes</button>
+            </div>
+          </section>
+
+          <section class="set-sec" data-sec="reputation">
+            <h2 class="set-title">IP reputation</h2>
+            <p class="set-lead">View external IP reputation information alongside ML detection results in Attacker Profile.</p>
+            <div class="set-label">Integration</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-shield"/></svg></span>
+              <div class="set-txt"><b>AbuseIPDB integration</b><span>Allow new IP reputation checks. Previous results stay visible when off.</span></div>
+              <label class="toggle"><input type="checkbox" id="tg-abuse"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-connection"/></svg></span>
+              <div class="set-txt"><b>Connection</b><span id="abuse-conn-desc">Checking…</span></div>
+              <span class="badge" id="abuse-conn">–</span>
+            </div>
+            </div>
+            <div class="set-label">Reputation checks</div>
+            <div class="set-group">
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic"><use href="#i-refresh"/></svg></span>
+              <div class="set-txt"><b>Reputation refresh</b><span>Automatic refreshes results older than 24 hours when an IP is opened. Manual checks only when requested.</span></div>
+              <select class="settings-input set-select" id="sel-abuse-refresh" aria-label="Reputation refresh mode">
+                <option value="auto" selected>Automatic</option><option value="manual">Manual</option>
+              </select>
+            </div>
+            <div class="set-opt">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></span>
+              <div class="set-txt"><b>Report period</b><span>Set the period for abuse reports. Saved results update when refreshed.</span></div>
+              <select class="settings-input set-select" id="sel-abuse-days" aria-label="AbuseIPDB report period">
+                <option value="30">Last 30 days</option><option value="60" selected>Last 60 days</option><option value="90">Last 90 days</option>
+              </select>
+            </div>
+            <div class="set-opt set-opt-field">
+              <span class="set-ic"><svg class="ic" aria-hidden="true"><use href="#i-threshold"/></svg></span>
+              <div class="set-txt"><b>Reputation threshold (%)</b><span>Flag scores at or above this value.</span></div>
+              <input class="settings-input set-num" id="in-abuse-threshold" type="number" min="0" max="100" step="1" value="25" aria-label="AbuseIPDB reputation threshold in percent">
+              <div class="set-err" id="err-abuse-threshold" hidden></div>
+            </div>
+            </div>
+            <div class="set-foot">
+              <button class="btn btn-ghost btn-sm set-btn" id="btn-save-abuse">Save changes</button>
+            </div>
+          </section>
+
+          <section class="set-sec" data-sec="health">
+            <h2 class="set-title">Resources &amp; runtime</h2>
+            <p class="set-lead">Live measurements and configuration from the backend host.</p>
+            <div class="set-label">Resource usage</div>
+            <div class="set-group">
+            <div class="set-box" id="health"></div>
+            </div>
+            <div class="set-label">Runtime</div>
+            <div class="set-group">
+            <dl class="set-box set-runtime-facts" id="sys-kv"></dl>
+            </div>
+          </section>
+
+          <section class="set-sec" data-sec="modules">
+            <h2 class="set-title">Modules</h2>
+            <p class="set-lead">Status of each part of ReconHive.</p>
+            <div id="feature-grid"></div>
+          </section>
+        </div>
+      </div>
+    </div>

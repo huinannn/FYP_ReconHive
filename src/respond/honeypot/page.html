@@ -1,0 +1,52 @@
+<!-- Honeypot page (sidebar: Respond) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-honeypot">
+      <div class="stats-row">
+        <div class="stat-card red"><div class="stat-value" id="hp-sessions">–</div><div class="stat-label">Captured Sessions</div><div class="stat-delta up" id="hp-mode">–</div></div>
+        <div class="stat-card amber"><div class="stat-value" id="hp-logins">–</div><div class="stat-label">Login Attempts</div><div class="stat-delta" style="color:var(--amber)">brute-force credentials</div></div>
+        <div class="stat-card cyan"><div class="stat-value" id="hp-cmds">–</div><div class="stat-label">Commands Logged</div><div class="stat-delta">JSON structured</div></div>
+        <div class="stat-card green"><div class="stat-value" id="hp-redir">–</div><div class="stat-label">IPs Redirected</div><div class="stat-delta down">manage in IP Manager → In honeypot</div></div>
+      </div>
+      <section class="card hp-credentials-card" aria-labelledby="hp-creds-title">
+        <div class="card-header"><div class="hp-credentials-heading"><div class="card-title" id="hp-creds-title">Most Targeted Usernames</div><span class="card-sub" id="hp-creds-scope">Most frequently attempted SSH usernames · Top 5</span></div>
+          <button type="button" class="btn btn-ghost btn-sm hp-creds-toggle" id="hp-creds-toggle" aria-expanded="false" aria-controls="hp-creds" hidden>View all usernames</button></div>
+        <ol class="hp-credential-ranking" id="hp-creds"></ol>
+      </section>
+      <div class="hp-inline-workspace">
+      <div class="card hp-sessions-card">
+        <div class="card-header"><div><div class="card-title">Captured Sessions</div><div class="card-sub">Select a session · activity appears beside this list</div></div></div>
+        <div class="tbl-wrap"><table class="tbl hp-session-table">
+          <thead><tr><th>Session</th><th>Attempts</th><th>Commands</th><th>Duration</th><th>Login</th></tr></thead>
+          <tbody id="hp-body"></tbody>
+        </table></div>
+      </div>
+      <!-- Session replay: the attacker's logins and commands typed out again, read-only -->
+      <dialog class="mt-technique-dialog pd hp-replay-dlg" id="hp-replay" aria-labelledby="hp-replay-title">
+        <div class="pd-head">
+          <div><div class="pd-eyebrow" id="hp-replay-mode">Session replay</div><h2 class="pd-title mono" id="hp-replay-title">–</h2><div class="card-sub" id="hp-replay-note"></div><div class="hp-replay-stats" id="hp-replay-stats"></div></div>
+          <button type="button" class="pd-x" id="hp-replay-close" aria-label="Close replay"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="hp-replay-screen" id="hp-replay-screen" aria-live="polite"></div>
+        <div class="hp-replay-bar">
+          <select id="hp-replay-channel" aria-label="Recorded terminal channel" hidden></select>
+          <button type="button" class="btn btn-ghost btn-sm" id="hp-replay-pause">Pause</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="hp-replay-restart">Restart</button>
+          <div class="seg hp-replay-speed" id="hp-replay-speed" role="radiogroup" aria-label="Replay speed">
+            <button type="button" data-v="1" class="on">1×</button><button type="button" data-v="2">2×</button><button type="button" data-v="4">4×</button>
+          </div>
+          <span class="hp-replay-prog" id="hp-replay-prog"></span>
+        </div>
+      </dialog>
+
+      <section class="card hp-inline-detail" aria-labelledby="hp-term-ip">
+        <div class="pd-head">
+          <div><div class="hp-activity-title"><div class="card-title">Session Activity</div><time id="hp-started"></time></div><div class="hp-ip-identity"><h2 class="pd-title mono" id="hp-term-ip">–</h2><button type="button" class="ap-copy" id="hp-copy-ip" aria-label="Copy IP address" title="Copy IP" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><div class="hp-session-identity"><span class="card-sub" id="hp-session-id">Session</span><button type="button" class="ap-copy" id="hp-copy-session" aria-label="Copy session ID" title="Copy session ID" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button><span class="hp-copy-status" id="hp-copy-status" role="status" aria-live="polite"></span></div></div>
+        </div>
+        <div class="pd-body">
+          <div class="pd-h hp-events-h"><span>Recorded events <span class="hp-timezone" id="hp-timezone">Cowrie</span></span>
+            <button type="button" class="btn btn-ghost btn-sm hp-replay-btn" id="hp-replay-btn" disabled>▶ Replay</button></div>
+          <div class="hp-terminal" id="hp-terminal"></div>
+          <details class="hp-techniques" id="hp-techniques" hidden><summary>Mapped techniques</summary><div class="mitre-tags" id="hp-mitre"></div></details>
+        </div>
+      </section>
+      </div>
+    </div>

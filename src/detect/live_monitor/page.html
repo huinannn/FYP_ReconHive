@@ -1,0 +1,91 @@
+<!-- Live Monitor page (sidebar: Detect) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page active mon" id="page-monitor">
+
+      <!-- period for everything on this page: page.js moves it into the top bar -->
+      <div class="mon-period" id="mon-period" data-page="monitor">
+        <select class="settings-input" id="mon-range" aria-label="Period">
+          <option value="today">Today</option><option value="24h">Last 24 hours</option>
+          <option value="7d">Last 7 days</option><option value="30d">Last 30 days</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+
+      <!-- 1. traffic: what the ML model saw -->
+      <div class="mon-kpis">
+        <div class="kpi-card" id="kc-flows"></div>
+        <div class="kpi-card" id="kc-high"></div>
+        <div class="kpi-card" id="kc-med"></div>
+        <div class="kpi-card" id="kc-ips"></div>
+      </div>
+
+      <!-- 2. traffic over time + what the system did about the risky IPs -->
+      <div class="mon-row">
+        <div class="mon-left">
+        <div class="card">
+          <div class="card-header">
+            <div><div class="card-title" title="Flow counts over time, grouped by risk level">Network flow activity</div><div class="card-sub" id="mon-last"></div></div>
+            <div class="mon-zoom-chip" id="mon-zoom-chip"></div>
+            <button type="button" class="card-link" id="mon-cols-expand" aria-label="Expand" title="Expand" aria-expanded="false" aria-controls="mon-cols"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
+          </div>
+          <div class="legend legend-n" id="mon-cols-legend"></div>
+          <div class="mon-cols" id="mon-cols"></div>
+        </div>
+        </div>
+        <div class="card mon-map-card">
+          <div class="card-header">
+            <div><div class="card-title">Source IP locations</div><div class="card-sub">Select a dot to inspect an IP · scroll to zoom</div></div>
+            <div class="seg mon-view" id="mon-view" role="radiogroup" aria-label="Map or live log">
+              <button type="button" data-v="map" class="on">Map</button><button type="button" data-v="log">Live log</button>
+            </div>
+            <button type="button" class="card-link" id="mon-map-expand" aria-label="Expand" title="Expand" aria-expanded="false" aria-controls="attack-map"><svg class="ic" aria-hidden="true"><use href="#i-expand"/></svg></button>
+            <div class="seg" id="map-filter" role="radiogroup" aria-label="Filter by risk">
+            <button data-v="all" class="on">All <span class="cnt" id="mf-all">0</span></button>
+            <button data-v="high"><span class="dot high"></span>High <span class="cnt" id="mf-high">0</span></button>
+            <button data-v="medium"><span class="dot medium"></span>Medium <span class="cnt" id="mf-medium">0</span></button>
+            <button data-v="low"><span class="dot low"></span>Low <span class="cnt" id="mf-low">0</span></button>
+          </div>
+          </div>
+          <!-- Live log: every flow, alert, action and honeypot event in time order (read-only) -->
+          <div class="mon-log" id="mon-log" hidden role="log" aria-live="polite"></div>
+          <div class="map-box" id="attack-map">
+          <div class="map-msg" id="map-msg">Loading world map…</div>
+          <div class="map-tooltip" id="map-tip"></div>
+          <div class="map-pop" id="map-pop"></div>
+          <div class="map-legend" role="group" aria-label="Filter map by risk level">
+            <span><span class="srv-key"></span>Your server</span>
+            <button type="button" data-map-risk="all" aria-pressed="true">All</button>
+            <button type="button" data-map-risk="high" aria-pressed="false"><i style="background:var(--risk-high)"></i>High</button>
+            <button type="button" data-map-risk="medium" aria-pressed="false"><i style="background:var(--risk-medium)"></i>Medium</button>
+            <button type="button" data-map-risk="low" aria-pressed="false"><i style="background:var(--risk-low)"></i>Low</button>
+          </div>
+          <div class="map-feed" id="map-feed" hidden><div class="map-feed-h"><span>Latest 5 IPs</span><button type="button" id="map-feed-toggle" aria-expanded="false" aria-controls="map-feed-list">Show</button></div><div id="map-feed-list" hidden></div></div>
+          <div class="map-controls">
+            <button class="btn btn-ghost btn-sm" id="map-zoom-in" title="Zoom in">+</button>
+            <button class="btn btn-ghost btn-sm" id="map-zoom-out" title="Zoom out">−</button>
+            <button class="btn btn-ghost btn-sm" id="map-reset" title="Reset view">Reset</button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- 3. details: what kind, who, which service -->
+      <div class="grid-3 mon-row3">
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Detected attack types</div><div class="card-sub">ML flow model + HTTP detector</div></div>
+            <button type="button" class="btn btn-ghost btn-sm" data-go="mitre" title="MITRE ATT&amp;CK techniques">Techniques</button></div>
+          <div class="donut-wrap"><div class="donut" id="mon-donut"></div><div class="donut-legend" id="mon-donut-legend"></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Top 3 risky IPs</div><div class="card-sub">Select an IP to explain its prediction</div></div>
+            <button type="button" class="btn btn-ghost btn-sm" data-go="profile" title="Attacker Profile">All IPs</button></div>
+          <div class="ip-list" id="mon-ips"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div><div class="card-title">Top 3 targeted ports</div>
+              <div class="card-sub">Flow totals · hover for risk breakdown</div></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="mon-report-btn" title="All flows in Reports">Report</button></div>
+          <div class="hbars" id="mon-ports"></div>
+        </div>
+      </div>
+      <div class="chart-tip" id="mon-tip" role="tooltip"></div>
+    </div>

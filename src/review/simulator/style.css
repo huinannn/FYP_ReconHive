@@ -1,0 +1,153 @@
+/* Simulator page: 3D stage on the left, step list on the right, one screen */
+.sim-layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;height:calc(100dvh - 118px);min-height:480px}
+.sim-layout>.card{margin:0;min-height:0}
+.sim-stage-card{padding:0;overflow:hidden}
+.sim-stage{position:relative;width:100%;height:100%;cursor:grab;user-select:none}
+.sim-stage:active{cursor:grabbing}
+.sim-stage canvas{display:block}
+.sim-loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--txt2);font-size:13px}
+.sim-hint{position:absolute;left:14px;top:12px;font-size:11.5px;color:var(--txt2);background:color-mix(in srgb,var(--s2) 80%,transparent);padding:3px 8px;border-radius:6px;pointer-events:none}
+.sim-controls{position:absolute;right:16px;bottom:16px;display:flex;gap:6px;padding:6px;border-radius:10px;
+  background:color-mix(in srgb,var(--s2) 88%,transparent);border:1px solid var(--border);box-shadow:0 6px 20px rgba(15,23,42,.12)}
+.sim-controls .btn{min-width:64px}
+.sim-controls .btn[aria-pressed="true"]{background:var(--cyan-dim);color:var(--cyan)}
+
+/* narration caption: what the analyst guide is saying */
+.sim-bubble{position:absolute;left:16px;bottom:16px;max-width:min(380px,calc(100% - 32px));padding:10px 14px 10px 16px;border-radius:10px;background:var(--s2);color:var(--txt);
+  border:1px solid var(--border2);border-left:3px solid var(--cyan);font-size:13px;line-height:1.5;box-shadow:0 8px 24px rgba(15,23,42,.14);pointer-events:none}
+.sim-bubble .who{display:block;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--txt2);margin-bottom:2px}
+.sim-bubble b{color:var(--cyan)}
+
+/* right column */
+.sim-side{display:flex;flex-direction:column;overflow:hidden}
+.sim-count{font:12px var(--font-mono);color:var(--txt2)}
+.sim-steps{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:2px}
+.sim-steps li{position:relative;display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;overflow:hidden}
+.sim-steps li:hover{background:var(--hover-grey)}
+.sim-steps li.on{background:var(--cyan-dim);color:var(--cyan);font-weight:600}
+.sim-steps .n{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font:600 11px var(--font-mono);border:1px solid var(--border2);color:var(--txt2)}
+.sim-steps li.done .n{background:var(--risk-low);border-color:var(--risk-low);color:#fff}
+.sim-steps li.on .n{border-color:var(--cyan);color:var(--cyan)}
+.sim-steps .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--cyan);width:0}
+.sim-detail{flex:1;min-height:0;overflow-y:auto;border-top:1px solid var(--border);padding-top:12px;font-size:13px;line-height:1.55}
+.sim-detail h4{margin:0 0 6px;font:600 14px var(--font-head)}
+.sim-detail p{margin:0 0 10px;color:var(--txt2)}
+.sim-detail dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 10px;font-size:12.5px}
+.sim-detail dt{color:var(--txt2)}.sim-detail dd{margin:0;font-family:var(--font-mono)}
+.sim-detail .where{font-size:12px;color:var(--txt2)}
+.sim-detail .where button{padding:0;border:0;background:none;color:var(--cyan);font:inherit;cursor:pointer}
+.sim-detail .where button:hover{text-decoration:underline}
+@media(max-width:900px){.sim-layout{grid-template-columns:1fr;height:auto}.sim-stage-card{height:62vh}.sim-side{max-height:none}}
+.sim-legend{position:absolute;right:16px;top:12px;display:flex;gap:12px;padding:5px 10px;border-radius:8px;font-size:11.5px;color:var(--txt2);
+  background:color-mix(in srgb,var(--s2) 85%,transparent);border:1px solid var(--border);pointer-events:none}
+.sim-legend span::before{content:'';display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.sim-legend .h::before{background:var(--risk-high)}.sim-legend .m::before{background:var(--risk-medium)}.sim-legend .l::before{background:var(--risk-low)}.sim-legend .u::before{background:#fff;border:1px solid var(--border2)}
+.sim-rule{position:absolute;left:50%;top:48px;transform:translateX(-50%);padding:6px 12px;border-radius:8px;font-size:12px;white-space:nowrap;color:var(--txt2);
+  background:color-mix(in srgb,var(--s2) 92%,transparent);border:1px solid var(--border2);pointer-events:none}
+.sim-rule b{color:var(--txt);font-family:var(--font-mono)}.sim-rule .on{color:var(--risk-high);font-weight:600}
+.sim-note{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border2);font-size:11.5px;color:var(--txt2)}
+.sim-controls{gap:4px}.sim-controls .btn{min-width:0;padding:0 10px}
+/* story mode: chapter HUD, title card, scene fade, mission-complete card */
+.sim-hud{position:absolute;left:14px;top:12px;padding:5px 10px;border-radius:8px;font-size:12px;color:var(--txt2);background:color-mix(in srgb,var(--s2) 88%,transparent);border:1px solid var(--border);pointer-events:none}
+.sim-hud b{color:var(--txt)}
+.sim-title{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .5s}
+.sim-title.on{opacity:1}
+.sim-title small{display:block;font:600 12px var(--font-head);letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.85;text-shadow:0 2px 8px rgba(0,0,0,.45)}
+.sim-title span{display:block;font:700 30px var(--font-head);color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.sim-fade{position:absolute;inset:0;background:#0b1220;opacity:0;pointer-events:none;transition:opacity .4s}
+.sim-fade.on{opacity:1}.sim-fade.white{background:#e0f2fe}
+.sim-done{position:absolute;right:16px;top:56px;width:270px;padding:14px 16px;border-radius:12px;background:var(--s2);border:1px solid var(--border2);box-shadow:0 10px 30px rgba(15,23,42,.18);font-size:13px}
+.sim-done h5{margin:0 0 8px;font:700 14px var(--font-head);color:var(--risk-low)}
+.sim-done div{display:flex;gap:8px;align-items:center;padding:3px 0}
+.sim-done div::before{content:'✓';display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--risk-low);color:#fff;font-size:11px;flex:none}
+.sim-done p{margin:8px 0 0;font-size:11px;color:var(--txt2)}
+.sim-steps .st{display:block;font-size:11px;font-weight:400;color:var(--txt2)}
+.sim-steps li.on .st{color:var(--cyan)}
+.sim-legend[hidden]{display:none}
+/* compact chapter list: name and stage on one line, so the panel fits without scrolling */
+.sim-steps li{padding:6px 10px;gap:8px}
+.sim-steps .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sim-steps .st{display:inline;flex:none;font-size:11px}
+.sim-detail{overflow:visible}.sim-detail p{margin-bottom:8px}
+.sim-note{margin-top:8px;padding-top:6px}
+/* a little more air between chapter rows */
+.sim-steps{gap:4px}.sim-steps li{padding:8px 12px;gap:10px}
+/* chapter change: the top-left label lights up instead of a big title in the middle */
+.sim-hud.flash{animation:simHudFlash 1.6s ease-out}
+@keyframes simHudFlash{0%,35%{background:var(--cyan-dim);border-color:var(--cyan);color:var(--cyan)}100%{}}
+/* free camera hint, above the controls */
+.sim-free-hint{position:absolute;right:16px;bottom:64px;max-width:calc(100% - 32px);padding:6px 12px;border-radius:8px;font-size:12px;color:var(--txt2);
+  background:color-mix(in srgb,var(--s2) 92%,transparent);border:1px solid var(--cyan);pointer-events:none}
+.sim-free-hint b{color:var(--cyan)}
+.sim-free-hint[hidden]{display:none}
+/* minimal overlay: no chapter label (the right panel shows it), one small icon bar, a slim caption */
+.sim-hud{display:none}
+.sim-controls{right:14px;bottom:14px;gap:2px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--s2) 82%,transparent);backdrop-filter:blur(6px);box-shadow:0 4px 14px rgba(15,23,42,.12)}
+.sim-ic{width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--txt);font:600 17px/1 var(--font-body);cursor:pointer}
+.sim-ic.sim-play{font-size:11px;letter-spacing:-2px}
+.sim-ic:hover{background:var(--hover-grey)}
+.sim-ic[aria-pressed="true"]{background:var(--cyan-dim);color:var(--cyan)}
+.sim-sep{width:1px;height:18px;margin:0 4px;align-self:center;background:var(--border2)}
+.sim-bubble{left:14px;bottom:14px;max-width:min(400px,calc(100% - 290px));padding:8px 12px;border:0;border-left:3px solid var(--cyan);border-radius:8px;
+  background:color-mix(in srgb,var(--s2) 88%,transparent);backdrop-filter:blur(6px);font-size:12.5px;line-height:1.45;box-shadow:0 4px 14px rgba(15,23,42,.12)}
+.sim-bubble .who{display:none}
+.sim-free-hint{right:14px;bottom:66px;padding:4px 10px;border:0;border-radius:999px;font-size:11.5px;background:color-mix(in srgb,var(--s2) 88%,transparent)}
+.sim-legend{right:14px;top:12px;gap:10px;padding:4px 10px;border:0;border-radius:999px;font-size:11px;background:color-mix(in srgb,var(--s2) 82%,transparent)}
+.sim-rule{top:12px;border:0;border-radius:999px;font-size:11.5px;padding:4px 12px}
+@media(max-width:700px){.sim-bubble{max-width:calc(100% - 28px);bottom:60px}}
+.sim-rule{left:14px;transform:none}   /* top-left now that the chapter label is gone, clear of the legend */
+#sim-prev,#sim-next{font-size:24px;padding-bottom:3px}
+#sim-sound{font-size:14px}#sim-sound[aria-pressed="true"]{background:none;color:var(--txt)}
+/* layout: the 3D scene uses the full width; chapters and explanation sit in one slim bar underneath */
+.sim-layout{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:10px}
+.sim-side{flex-direction:column;gap:8px;padding:10px 14px;overflow:visible}
+.sim-side .card-header{display:none}
+.sim-steps{flex-direction:row;gap:4px;margin:0}
+.sim-steps li{flex:1;min-width:0;padding:6px 8px;gap:6px;font-size:12px;justify-content:center}
+.sim-steps .st{display:none}
+.sim-steps .n{width:18px;height:18px;font-size:10px}
+.sim-steps .bar{height:2px}
+.sim-detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;border-top:1px solid var(--border);padding-top:8px;font-size:12.5px}
+.sim-detail h4{margin:0;font-size:13px}
+.sim-detail p{margin:0;flex:1 1 280px}
+.sim-detail dl{display:flex;gap:4px 12px;margin:0;font-size:12px}
+.sim-detail dl dt::after{content:':'}
+.sim-detail .where{font-size:12px}
+.sim-note{margin:0;padding:0;border:0;font-size:11px}
+@media(max-width:900px){.sim-steps .nm{display:none}.sim-steps li{justify-content:center}}
+.sim-steps li{flex:1 1 auto}.sim-steps .nm{overflow:visible;text-overflow:clip}
+/* chapter bar on top of the scene; full chapter names, never cut */
+.sim-layout{grid-template-rows:auto minmax(0,1fr)}
+.sim-side{order:-1}
+.sim-steps li{flex:0 1 auto;min-width:max-content;padding:6px 10px}
+.sim-steps{justify-content:space-between;flex-wrap:wrap}
+.sim-steps .nm{white-space:nowrap;overflow:visible;text-overflow:clip}
+.sim-detail p{flex:1 1 240px}
+/* detail line: [title · sentence] [fact chips] [real-data link], one row */
+.sim-detail{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:14px;flex-wrap:nowrap}
+.sim-detail .sd-text{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px;color:var(--txt2)}
+.sim-detail .sd-text b{color:var(--txt);font-weight:600;margin-right:8px}
+.sim-detail .sd-facts{display:flex;gap:6px}
+.sim-detail .sd-chip{display:inline-flex;gap:6px;align-items:baseline;padding:3px 9px;border-radius:999px;background:var(--s3);font:12px var(--font-mono);color:var(--txt);white-space:nowrap}
+.sim-detail .sd-chip i{font:normal 11px var(--font-body);color:var(--txt2)}
+.sim-detail .sd-go{padding:0;border:0;background:none;color:var(--cyan);font-size:12px;cursor:pointer;white-space:nowrap}
+.sim-detail .sd-go:hover{text-decoration:underline}
+@media(max-width:1100px){.sim-detail{grid-template-columns:1fr auto}.sim-detail .sd-facts{display:none}}
+/* "Investigate threat" call to action during the alert; the chapter bar scrolls sideways on small screens */
+.sim-cta{position:absolute;left:50%;top:22%;transform:translateX(-50%);padding:10px 22px;border:0;border-radius:999px;background:var(--risk-high);color:#fff;
+  font:600 14px var(--font-head);cursor:pointer;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:simCta 1.4s infinite}
+.sim-cta:hover{filter:brightness(1.1)}.sim-cta[hidden]{display:none}
+@keyframes simCta{0%{box-shadow:0 0 0 0 rgba(239,68,68,.55)}100%{box-shadow:0 0 0 16px rgba(239,68,68,0)}}
+@media(max-width:1200px){.sim-steps{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}}
+/* the explanation sentence is never cut: it wraps instead of ending in "…" */
+.sim-detail .sd-text{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.45}
+.sim-detail .sd-chip{padding:2px 8px;font-size:11.5px}
+.sim-sound-hint{position:absolute;left:50%;top:12px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;font-size:11.5px;color:var(--txt2);
+  background:color-mix(in srgb,var(--s2) 90%,transparent);pointer-events:none}.sim-sound-hint[hidden]{display:none}
+/* sound blocked until the first click: the speaker button pulses softly */
+#sim-sound.wait{color:var(--txt2);animation:simWait 1.6s ease-in-out infinite}
+@keyframes simWait{50%{background:var(--cyan-dim)}}
+/* Full screen button + the stage while full screen */
+.sim-ic svg{width:17px;height:17px}
+.sim-stage:fullscreen{width:100vw;height:100vh;background:#0B1220}
+.sim-stage:-webkit-full-screen{width:100vw;height:100vh;background:#0B1220}

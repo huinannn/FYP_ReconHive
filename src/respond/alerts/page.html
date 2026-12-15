@@ -1,0 +1,34 @@
+<!-- Alerts page (sidebar: Respond) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-alerts">
+      <div class="card">
+        <div class="card-header al-header"><div><div class="card-title">Alerts</div>
+          <div class="card-sub" id="al-source-description">ML risk alerts · newest first</div></div>
+          <div class="seg al-source-switch" id="al-source-tabs" role="tablist" aria-label="Detection source">
+            <button type="button" class="tab active on" data-v="ml" role="tab" aria-selected="true">ML <span class="tab-n cnt">–</span></button>
+            <button type="button" class="tab" data-v="http" role="tab" aria-selected="false">HTTP <span class="tab-n cnt">–</span></button>
+          </div>
+        </div>
+        <div class="tabs" id="al-tabs" role="tablist">
+          <button class="tab active" data-v="all" role="tab">All <span class="tab-n">–</span></button>
+          <button class="tab" data-v="unread" role="tab">Unread <span class="tab-n">–</span></button>
+          <button class="tab" data-v="read" role="tab">Read <span class="tab-n">–</span></button>
+          <div class="tabs-end"><button class="btn btn-ghost btn-sm" id="btn-dismiss">Mark all read</button></div>
+        </div>
+        <div class="al-feed" id="alerts-list"><div class="empty">No alerts yet</div></div>
+      </div>
+
+      <!-- one alert in detail: a pop-up over the list -->
+      <dialog id="al-dialog" class="mt-technique-dialog pd al-dialog" aria-labelledby="al-title">
+        <div class="pd-head">
+          <div><div class="pd-eyebrow" id="al-when"></div><div class="al-title-row"><h2 class="pd-title mono" id="al-title">Alert</h2>
+            <button type="button" class="mt-copy-ip" id="al-copy" aria-label="Copy IP address" title="Copy IP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button>
+            <span class="pd-pills" id="al-pills"></span></div><span class="mt-copy-status" id="al-copy-status" aria-live="polite"></span></div>
+          <button type="button" class="pd-x" id="al-close" aria-label="Close alert details" autofocus><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="pd-body" id="al-detail"></div>
+        <div class="pd-foot">
+          <button class="btn pd-btn" id="al-profile"><svg class="ic"><use href="#i-user"/></svg>View IP activity</button>
+          <button class="btn pd-btn primary" id="al-xai"><svg class="ic"><use href="#i-bulb"/></svg>Explain prediction</button>
+        </div>
+      </dialog>
+    </div>

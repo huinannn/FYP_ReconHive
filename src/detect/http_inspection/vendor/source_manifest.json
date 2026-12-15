@@ -1,0 +1,13 @@
+{
+  "project": "libinjection",
+  "source": "https://github.com/libinjection/libinjection",
+  "commit": "c573d41a59a03b35adcf8cdefac77e5660cef9c7",
+  "expected_version": "4.0.1",
+  "files_sha256": {
+    "libinjection.h": "bc6e9900fb4c69677b7b1948d95d98d4426f37cc010b004bd4554167051de544",
+    "libinjection_error.h": "1bcfb49c67f3d2ccea35aee06c42e9499ca479a4d06129be1ae6a81a94dfc454",
+    "libinjection_sqli.h": "5ee0e2e49c573c63d92b487f28e6542726ecc342a761aa1eb4e715ebebf8e4a0",
+    "libinjection_sqli_data.h": "e29eaed5b61bc819a1b13e8747d5a09b7ecb0beb471f9d3edcfa7fd1094550dd",
+    "libinjection_sqli.c": "39993aaee93f3c08aede53389c36eda4e9608a4da56389fec0b6e8ef5d0776dd"
+  }
+}

@@ -1,0 +1,40 @@
+<!-- Attacker Profile page (sidebar: Review) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-profile">
+      <div class="stats-row">
+        <div class="stat-card"><div class="stat-value" id="ap-n">–</div><div class="stat-label">Source IPs</div><div class="stat-delta">seen in network flows</div></div>
+        <div class="stat-card red"><div class="stat-value" id="ap-high">–</div><div class="stat-label">High-Risk IPs</div><div class="stat-delta" id="ap-redir">–</div></div>
+        <div class="stat-card amber"><div class="stat-value" id="ap-med">–</div><div class="stat-label">Medium-Risk IPs</div><div class="stat-delta">classified by the risk model</div></div>
+        <div class="stat-card"><div class="stat-value" id="ap-agree">–</div><div class="stat-label">High-Risk IPs Flagged</div>
+          <div class="stat-delta" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span id="ap-agree-d">–</span>
+          <button class="btn btn-ghost btn-sm" id="ap-check-all" hidden>Check all IPs</button></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div><div class="card-title">Source IPs</div><div class="card-sub">Sorted by risk: High to Low · Click a row to view the profile</div></div></div>
+        <div class="tabs" id="ap-tabs" role="tablist">
+          <button class="tab active" data-v="all" role="tab">All <span class="tab-n">–</span></button>
+          <button class="tab" data-v="high" role="tab">High <span class="tab-n">–</span></button>
+          <button class="tab" data-v="medium" role="tab">Medium <span class="tab-n">–</span></button>
+          <button class="tab" data-v="low" role="tab">Low <span class="tab-n">–</span></button>
+        </div>
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>IP</th><th title="IP geolocation does not identify the attacker's nationality">Location</th><th>ML risk</th><th title="Attack type predicted from network flows">Attack type</th><th title="Recorded network flows">Flows</th><th title="Recorded honeypot sessions">Honeypot</th><th title="External AbuseIPDB abuse confidence: 0–100%, based on community reports for the saved check's report period. Separate from ML confidence.">Abuse confidence</th><th title="Latest recorded network flow, redirect, release or honeypot event">Last activity</th></tr></thead>
+          <tbody id="ap-list"></tbody>
+        </table></div>
+      </div>
+      <div class="drawer-bg" id="ap-bg"></div>
+      <aside class="drawer" id="ap-drawer" aria-hidden="true" aria-label="Attacker profile">
+        <div class="ap-detail-nav"><button type="button" class="detail-back" id="ap-back" aria-label="Back to IP list" title="Back to IP list"><svg class="ic"><use href="#i-back"/></svg></button><div id="ap-profile-heading"></div></div>
+        <div id="ap-summary"></div>
+        <details class="ap-fold" id="ap-activity-section">
+          <summary><span>Activity timeline</span><span class="ap-section-count" id="ap-activity-count"></span></summary>
+          <div class="ap-fold-body">
+            <p class="ap-context-note">Expand a honeypot session to see login attempts and commands entered there. Commands run on the attacker's own computer, such as Hydra, are not visible in network flows.</p>
+            <div class="ap-activity-controls"><label class="ap-activity-filter" for="ap-activity-date">Date
+              <select class="settings-input" id="ap-activity-date"><option value="all">All dates</option></select>
+            </label></div>
+            <div class="ap-timeline-viewport" id="ap-timeline"></div>
+            <div class="rep-pager" id="ap-activity-pager"></div>
+          </div>
+        </details>
+      </aside>
+    </div>

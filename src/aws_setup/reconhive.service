@@ -1,0 +1,25 @@
+# systemd service — runs ReconHive in live mode at boot.
+# Install:
+#   sudo cp src/aws_setup/reconhive.service /etc/systemd/system/
+#   (edit WorkingDirectory, ExecStart and IFACE below to match your machine)
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now reconhive
+# Logs:  journalctl -u reconhive -f
+
+[Unit]
+Description=ReconHive ML honeypot framework (live capture)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/ubuntu/FYP
+Environment=IFACE=ens5
+ExecStart=/home/ubuntu/FYP/run.sh
+ExecStopPost=/usr/sbin/iptables -t nat -F PREROUTING
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

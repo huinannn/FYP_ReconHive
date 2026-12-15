@@ -1,0 +1,57 @@
+<!-- IP Manager page (sidebar: Respond) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-ipmgr">
+      <div class="card">
+        <div class="tabs" id="ip-tabs" role="tablist">
+          <button class="tab active" data-v="all" role="tab">All <span class="tab-n">–</span></button>
+          <button class="tab" data-v="blocked" role="tab">Blocked <span class="tab-n">–</span></button>
+          <button class="tab" data-v="honeypot" role="tab">In honeypot <span class="tab-n">–</span></button>
+          <button class="tab" data-v="watching" role="tab">Monitoring <span class="tab-n">–</span></button>
+          <button class="tab" data-v="normal" role="tab">Normal <span class="tab-n">–</span></button>
+          <button class="tab" data-v="whitelisted" role="tab">Whitelisted <span class="tab-n">–</span></button>
+          <div class="tabs-end"><button class="btn btn-ghost btn-sm" id="btn-add-ip">+ Add IP</button></div>
+        </div>
+        <div class="tbl-wrap"><table class="tbl ip-manager-table">
+          <thead><tr><th>IP address</th><th>Risk</th><th>Status</th><th>Reason</th><th>Added</th><th>Expires at</th><th>Actions</th></tr></thead>
+          <tbody id="ip-body"></tbody>
+        </table></div>
+      </div>
+      <dialog id="ip-manage-dialog" class="mt-technique-dialog pd ip-manage-dialog" aria-labelledby="ip-manage-title">
+        <div class="pd-head">
+          <div><div class="pd-eyebrow">Manage IP address</div><div class="ip-manage-title-row"><h2 class="pd-title mono" id="ip-manage-title"></h2><button type="button" class="mt-copy-ip" id="ip-manage-copy" aria-label="Copy IP" title="Copy IP" data-ctip="Copy IP"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div><div class="pd-pills" id="ip-manage-status"></div></div>
+          <button type="button" class="pd-x" id="ip-manage-close" aria-label="Close" autofocus><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="pd-body">
+          <dl class="ip-record-details" id="ip-manage-details" hidden></dl>
+          <div class="pd-h">Choose action</div>
+          <div class="pd-choices" id="ip-manage-actions"></div>
+          <form id="ip-manage-form" class="pd-form" hidden>
+            <label class="pd-label" for="ip-manage-reason">Reason <span>(optional)</span></label>
+            <input class="settings-input" id="ip-manage-reason" placeholder="e.g. Repeated SSH login attempts">
+            <div class="pd-form" id="ip-manage-hours-field"><label class="pd-label" for="ip-manage-hours">Block duration</label>
+              <select class="settings-input" id="ip-manage-hours"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">Permanent</option></select></div>
+          </form>
+        </div>
+        <div class="pd-foot"><button type="button" class="btn pd-btn" id="ip-manage-cancel">Cancel</button><button type="button" class="btn pd-btn danger" id="ip-manage-submit" hidden>Confirm</button></div>
+      </dialog>
+      <dialog class="mt-technique-dialog pd ip-editor-dialog" id="ip-modal" aria-labelledby="ip-modal-t">
+        <div class="pd-head">
+          <div><div class="pd-eyebrow">IP Manager</div><h2 class="pd-title" id="ip-modal-t">Add IP address</h2></div>
+          <button type="button" class="pd-x" id="ip-modal-back" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="pd-body">
+          <div class="pd-form"><label class="pd-label" for="in-ip" style="margin-top:0">IP address</label><input class="settings-input mono" id="in-ip" placeholder="e.g. 185.220.101.45" autofocus></div>
+          <div class="pd-h">Choose action</div>
+          <div class="pd-choices" id="in-act" role="radiogroup" aria-label="Action">
+            <button type="button" class="pd-choice selected" data-v="whitelist" role="radio"><span class="pd-choice-t"><svg class="ic"><use href="#i-shield"/></svg>Whitelist IP</span><span class="pd-choice-d">Never send to the honeypot</span></button>
+            <button type="button" class="pd-choice danger" data-v="block" role="radio"><span class="pd-choice-t"><svg class="ic"><use href="#i-shield-x"/></svg>Block IP</span><span class="pd-choice-d">Deny network access</span></button>
+          </div>
+          <div class="pd-form">
+            <label class="pd-label" for="in-reason">Reason <span>(optional)</span></label>
+            <input class="settings-input" id="in-reason" placeholder="e.g. My admin laptop">
+            <div class="pd-form" id="in-hours-row" style="display:none"><label class="pd-label" for="in-hours">Block duration</label>
+              <select class="settings-input" id="in-hours"><option value="1">1 hour</option><option value="24" selected>24 hours</option><option value="168">7 days</option><option value="720">30 days</option><option value="0">Permanent</option></select></div>
+          </div>
+        </div>
+        <div class="pd-foot"><button type="button" class="btn pd-btn" id="ip-modal-cancel">Cancel</button><button type="button" class="btn pd-btn primary" id="ip-modal-save">Confirm whitelist</button></div>
+      </dialog>
+    </div>

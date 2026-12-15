@@ -1,0 +1,38 @@
+<!-- Simulator page (sidebar: Review) - a story-driven 3D walk-through of how ReconHive handles one attack; its JavaScript is page.js -->
+    <div class="page" id="page-simulator">
+      <div class="sim-layout">
+        <!-- left: the 3D story (one scene at a time) -->
+        <div class="card sim-stage-card">
+          <div class="sim-stage" id="sim-stage">
+            <div class="sim-loading" id="sim-loading">Building the world…</div>
+            <div class="sim-hud" id="sim-hud"></div>
+            <div class="sim-legend" id="sim-legend" aria-label="Packet colours"><span class="h">High</span><span class="m">Medium</span><span class="l">Low</span><span class="u">Not yet scored</span></div>
+            <div class="sim-rule" id="sim-rule" hidden></div>
+            <div class="sim-title" id="sim-title" aria-live="polite"></div>
+            <div class="sim-done" id="sim-done" hidden></div>
+            <div class="sim-bubble" id="sim-bubble" hidden></div>
+            <div class="sim-fade" id="sim-fade"></div>
+            <div class="sim-free-hint" id="sim-free-hint" hidden>Drag to rotate · right-drag to move · scroll to zoom</div>
+            <div class="sim-controls" role="toolbar" aria-label="Simulator controls">
+              <button type="button" class="sim-ic" id="sim-sound" aria-pressed="true" title="Sound on" aria-label="Sound effects">&#128266;</button>
+              <span class="sim-sep"></span>
+              <button type="button" class="sim-ic" id="sim-prev" title="Previous chapter" aria-label="Previous chapter">&#8249;</button>
+              <button type="button" class="sim-ic sim-play" id="sim-play" title="Pause" aria-label="Pause">&#10074;&#10074;</button>
+              <button type="button" class="sim-ic" id="sim-next" title="Next chapter" aria-label="Next chapter">&#8250;</button>
+              <span class="sim-sep"></span>
+              <button type="button" class="sim-ic" id="sim-restart" title="Restart" aria-label="Restart">&#8634;</button>
+              <button type="button" class="sim-ic" id="sim-overview" aria-pressed="false" title="Overview" aria-label="Overview">&#10530;</button>
+              <button type="button" class="sim-ic" id="sim-free" aria-pressed="false" title="Free view: move the camera yourself (click again to return)" aria-label="Free view">&#10021;</button>
+              <button type="button" class="sim-ic" id="sim-full" aria-pressed="false" title="Full screen" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- right: the chapters and what the current one means -->
+        <div class="card sim-side">
+          <div class="card-header"><div class="card-title">ReconHive pipeline</div><span class="sim-count" id="sim-count">1 / 8</span></div>
+          <ol class="sim-steps" id="sim-steps"></ol>
+          <div class="sim-detail" id="sim-detail"></div>
+        </div>
+      </div>
+    </div>

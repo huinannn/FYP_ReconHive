@@ -1,0 +1,16 @@
+<section id="sc-panel" class="sc-panel sc-mac" role="region" aria-label="Investigation Console" hidden>
+  <header class="sc-header">
+    <div class="sc-dots"><button type="button" class="sc-dot close" id="sc-close" aria-label="Close console"></button><button type="button" class="sc-dot min" id="sc-min" aria-label="Close console"></button><button type="button" class="sc-dot max" id="sc-size" aria-label="Show console full screen" aria-pressed="false"></button></div>
+    <div class="sc-title"><strong>analyst㉿reconhive: ~</strong><span id="sc-state">Investigation Console · read-only, nothing is executed</span></div>
+    <div class="sc-winbtns"><button type="button" id="sc-wmin" aria-label="Close console">&#x2500;</button><button type="button" id="sc-wmax" aria-label="Show console full screen">&#x2610;</button><button type="button" class="x" id="sc-wclose" aria-label="Close console">&#x2715;</button></div>
+  </header>
+  <!-- one scrolling screen: earlier commands and results, then the live prompt you type into (like a real terminal) -->
+  <div class="sc-screen" id="sc-screen">
+    <div id="sc-output" class="sc-output" aria-label="Console output"></div>
+    <form id="sc-form" class="sc-command" autocomplete="off">
+      <div class="sc-ps1" id="sc-ps1"></div>
+      <label for="sc-input">└─$</label><input id="sc-input" maxlength="150" spellcheck="false" placeholder="type help" aria-label="Read-only console command">
+    </form>
+    <div id="sc-feedback" class="sc-feedback" role="status"></div>
+  </div>
+</section>

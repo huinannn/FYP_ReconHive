@@ -1,0 +1,11 @@
+flask>=3.0
+scikit-learn>=1.4
+pandas>=2.2
+numpy>=1.26
+requests>=2.31
+rich>=13.7            
+psutil>=5.9
+scapy>=2.5            
+xgboost>=2.0          
+imbalanced-learn>=0.12 
+openpyxl>=3.1

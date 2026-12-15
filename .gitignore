@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+src/detect/http_inspection/native/
+.venv/
+*.pyc
+.env
+
+# Database
+src/database/*.db
+src/database/*.db-*
+
+# CIC-IDS2017 dataset download it from README.md
+src/detect/ml_classifier/data/*
+
+# extra_dataset.csv - own lab capture
+!src/detect/ml_classifier/data/extra_dataset.csv
+
+# Model backups + training staging
+src/detect/ml_classifier/backup/
+
+# No need push
+archive/
+docs/

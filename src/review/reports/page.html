@@ -1,0 +1,64 @@
+<!-- Reports page (sidebar: Review) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-reports">
+      <div class="rep-layout">
+        <!-- top: one row of choices -->
+        <div class="card rep-bar">
+          <label class="rep-field"><span>Report</span>
+            <select class="settings-input" id="rep-type">
+              <option value="summary">Incident summary</option>
+              <option value="traffic">Network flows</option>
+              <option value="http">HTTP Web Attack findings</option>
+              <option value="alerts">Alerts</option>
+              <option value="honeypot">Honeypot sessions</option>
+            </select></label>
+          <label class="rep-field"><span>Period</span>
+            <select class="settings-input" id="rep-range">
+              <option value="today">Today</option>
+              <option value="24h">Last 24 hours</option>
+              <option value="7d">Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="all">All time</option>
+              <option value="custom">Custom dates</option>
+            </select></label>
+          <label class="rep-field rep-date" hidden><span>From</span><input class="settings-input" type="date" id="rep-from"></label>
+          <label class="rep-field rep-date" hidden><span>To</span><input class="settings-input" type="date" id="rep-to"></label>
+          <div class="rep-field" id="rep-incl-field"><span>Include</span>
+            <details class="multi" id="rep-sections">
+              <summary class="settings-input" id="rep-sections-txt">All sections</summary>
+              <div class="multi-panel">
+                <label><input type="checkbox" value="overview" checked> Executive summary</label>
+                <label><input type="checkbox" value="daily" checked> Daily activity</label>
+                <label><input type="checkbox" value="ips" checked> Source IPs by risk</label>
+                <label><input type="checkbox" value="honeypot" checked> Honeypot logins & commands</label>
+                <label><input type="checkbox" value="ports" checked> Targeted ports</label>
+                <label><input type="checkbox" value="alerts" checked> Alerts</label>
+                <label><input type="checkbox" value="model" checked> ML model performance</label>
+                <label><input type="checkbox" value="recs" checked> Recommendations</label>
+                <div class="multi-foot"><button type="button" class="btn btn-ghost btn-sm" id="rep-sec-all">Select all</button><button type="button" class="btn btn-ghost btn-sm" id="rep-sec-none">Clear</button></div>
+              </div>
+            </details>
+          </div>
+          <div class="rep-field" id="rep-q-field" hidden><span>Filter</span>   <!-- set when coming from Live Monitor (a port) -->
+            <button type="button" class="chip" id="rep-q-chip" title="Remove this filter"></button></div>
+          <label class="rep-field" id="rep-risk-field"><span>Risk level</span>
+            <select class="settings-input" id="rep-risk">
+              <option value="">All levels</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option>
+            </select></label>
+          <label class="rep-field"><span>Format</span>
+            <select class="settings-input" id="rep-format">
+              <option value="pdf">PDF</option>
+              <option value="html">HTML</option>
+              <option value="xlsx">Excel (.xlsx)</option>
+            </select></label>
+          <div class="rep-actions">
+            <button class="btn btn-ghost" id="rep-email"><svg class="ic"><use href="#i-mail"/></svg> Email</button>
+            <button class="btn btn-primary" id="rep-download"><svg class="ic"><use href="#i-download"/></svg> Export</button>
+          </div>
+        </div>
+        <!-- below: the exported file itself, on a sheet of paper -->
+        <div class="rep-stage" id="rep-stage">
+          <div class="rep-stage-bar">Preview</div>
+          <iframe class="rep-paper" id="rep-frame" title="Report preview"></iframe>
+        </div>
+      </div>
+    </div>

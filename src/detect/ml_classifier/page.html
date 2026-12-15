@@ -1,0 +1,76 @@
+<!-- ML Classifier page (sidebar: Detect) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-classifier">
+      <div id="model-warning"></div>
+
+      <!-- 1. Final model performance: the deployed model on the untouched test set -->
+      <section class="card ml-final">
+        <div class="card-header ml-model-header">
+          <div>
+            <h2 class="ml-cur-name" id="ov-cur-name">–</h2>
+            <div class="card-sub ml-final-note" id="ml-final-note">Final test evaluation</div>
+          </div>
+          <div class="ml-final-actions"><span class="badge low">Deployed</span><button type="button" class="card-link" id="ml-open-retrain" aria-controls="ml-retrain-view">Retraining</button></div>
+        </div>
+        <div class="ml-stats" id="ml-stats"></div>
+      </section>
+
+      <!-- 2. How each risk level does (test set) -->
+      <section class="card ml-sec ml-visible" id="ml-risk-performance">
+        <div class="ml-visible-header"><div><div class="card-title">Class performance</div><div class="card-sub" id="ml-class-sub">How well each risk level is classified</div></div></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Class</th><th title="High = few false positives (false alarms)">Precision</th><th title="High = few false negatives (missed)">Recall</th><th title="Precision and recall combined (overall)">F1</th><th title="Test flows of this level">Test flows</th></tr></thead><tbody id="class-report"></tbody></table></div>
+        <p class="ml-note" id="ml-weak-note"></p>
+      </section>
+
+      <!-- 3. Charts: mistakes, separation, what the model looks at -->
+      <div class="ml-grid3">
+        <section class="card ml-sec ml-visible" id="ml-confusion">
+          <div class="ml-visible-header"><div><div class="card-title">Confusion matrix</div><div class="card-sub" title="Rows = actual risk level, columns = predicted risk level">Where classification mistakes occur</div></div><button class="card-link" data-save="cm" data-name="confusion_matrix" title="Save as PNG">PNG<svg class="ic"><use href="#i-download"/></svg></button></div>
+          <div class="chart viz ml-cm" id="cm"></div>
+        </section>
+        <section class="card ml-sec ml-visible" id="ml-roc">
+          <div class="ml-visible-header"><div><div class="card-title">ROC curves</div><div class="card-sub" title="Each line: how many flows of that level are caught (up) for how many false alarms (right), as the decision threshold changes. Closer to the top-left = better; AUC 100% = perfect.">How well each risk level is separated</div></div><button class="card-link" data-save="roc" data-name="roc_curve" title="Save as PNG">PNG<svg class="ic"><use href="#i-download"/></svg></button></div>
+          <div class="chart viz roc-box" id="roc"><div class="empty">Run train_model.py first</div></div>
+        </section>
+        <section class="card ml-sec ml-visible" id="ml-feature-importance">
+          <div class="ml-visible-header"><div><div class="card-title">Feature importance</div><div class="card-sub">Which features influence the model overall</div></div><button class="card-link" data-save="fi-chart" data-name="feature_importance" title="Save as PNG">PNG<svg class="ic"><use href="#i-download"/></svg></button></div>
+          <div class="hbars" id="ov-fi"></div>
+          <button type="button" class="xai-more ml-fi-all" id="ml-fi-all">Show all 21 features</button>
+          <div class="chart viz" id="fi-chart" hidden><div class="empty">Run train_model.py first</div></div>
+        </section>
+      </div>
+
+      <!-- 4. Second model: which attack it is (used for MITRE ATT&CK) -->
+      <section class="card ml-sec ml-visible" id="ml-attack-performance">
+        <div class="ml-visible-header"><div><div class="card-title">Attack type performance</div><div class="card-sub" id="at-coverage">Evaluation results by attack type</div></div></div>
+        <div class="card-sub" id="at-note" style="margin-bottom:8px"></div>
+        <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Attack type</th><th>MITRE</th><th title="High = few false positives (false alarms)">Precision</th><th title="High = few false negatives (missed)">Recall</th><th title="Precision and recall combined (overall)">F1</th><th>Test flows</th></tr></thead>
+          <tbody id="at-body"><tr><td colspan="6" class="empty">Run train_model.py to train the attack-type model</td></tr></tbody></table></div>
+        <p class="ml-note" id="at-unevaluated" hidden></p>
+      </section>
+
+      <!-- 4b. End-to-end: both models together (risk gate → attack type) -->
+      <section class="card ml-sec ml-visible" id="ml-combined-performance" hidden>
+        <div class="ml-visible-header"><div><div class="card-title">Combined model performance</div><div class="card-sub">The risk model flags suspicious flows, and the attack-type model identifies their attack types</div></div></div>
+        <p class="card-sub" id="e2e-note" style="margin:12px 16px 16px;line-height:1.6"></p>
+      </section>
+
+      <section id="ml-retrain-view" class="drawer" aria-labelledby="ml-retrain-title" hidden>
+        <div class="mt-drawer-head"><div class="mt-list-title"><button type="button" class="mt-back-button" id="ml-retrain-back" aria-label="Back to model evaluation" title="Back to model evaluation"><svg class="ic"><use href="#i-back"/></svg></button><div><h2 class="card-title" id="ml-retrain-title" tabindex="-1">Retraining & history</h2><div class="card-sub">Retrain the risk model with network flows from honeypot-confirmed attackers; a new model is used only if it is not worse.</div></div></div></div>
+        <div class="ml-retrain-body">
+          <div class="ml-retrain-controls">
+            <div class="ml-retrain-setting">
+              <div><div class="toggle-name">Manual retraining</div><div class="toggle-desc">Update the model with missed attacker flows from the honeypot.</div></div>
+              <button class="btn btn-ghost btn-sm" id="btn-retrain">Retrain now</button>
+            </div>
+            <div class="ml-retrain-setting">
+              <div><div class="toggle-name">Auto-retrain</div><div class="toggle-desc">Check for new honeypot data every 24 hours.</div></div>
+              <label class="toggle"><input type="checkbox" id="tg-autoretrain" aria-label="Enable automatic retraining"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+            </div>
+            <div class="ml-retrain-result" id="retrain-notice" hidden><div class="report-p" id="retrain-msg" role="status"></div></div>
+          </div>
+          <div class="ml-history-heading"><div class="card-title">Retraining history</div><div class="card-sub">Previous runs · test results before → after</div></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Result</th><th>Flows added</th><th title="Macro F1 on the 75,000 test flows">Macro F1</th><th title="Medium (reconnaissance) F1 on the test flows">Medium F1</th><th title="Real Low flows rated Medium or High, on the test flows">False Positive Rate (FPR)</th><th title="Real High flows (attacks) rated High, on the test flows">High Recall</th></tr></thead>
+            <tbody id="retrain-history"><tr><td colspan="7" class="empty">No retraining yet</td></tr></tbody></table></div>
+        </div>
+      </section>
+    </div>

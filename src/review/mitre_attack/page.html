@@ -1,0 +1,85 @@
+<!-- MITRE ATT&CK page (sidebar: Review) - layout only; its JavaScript is page.js, its API is routes.py -->
+    <div class="page" id="page-mitre">
+      <div class="stats-row">
+        <div class="stat-card amber"><div class="stat-value" id="mt-tactics">–</div><div class="stat-label">Tactics Observed</div><div class="stat-delta">with mapped activity</div></div>
+        <div class="stat-card red"><div class="stat-value" id="mt-seen">–</div><div class="stat-label">Techniques Mapped</div><div class="stat-delta" id="mt-seen-d">–</div></div>
+        <div class="stat-card"><div class="stat-value" id="mt-ips">–</div><div class="stat-label">Source IPs</div><div class="stat-delta">with ATT&amp;CK mappings</div></div>
+        <div class="stat-card"><div class="stat-value" id="mt-top" style="font-size:20px;font-family:var(--font-mono)">–</div><div class="stat-label">Most Observed Technique</div><div class="stat-delta" id="mt-top-d">–</div></div>
+      </div>
+      <div class="card mx-card">
+        <div class="card-header mx-card-header">
+          <div class="mx-heading">
+            <div class="card-title">ATT&amp;CK Coverage Matrix</div>
+            <span id="mt-matrix-summary" aria-live="polite">Loading coverage…</span>
+          </div>
+          <button type="button" class="card-link" id="mt-list-btn" title="Every observed technique with its evidence">Technique list</button>
+        </div>
+        <div class="mx-toolbar">
+          <div class="mx-filter" role="group" aria-label="Matrix view">
+            <button type="button" id="mt-view-all" class="active" aria-pressed="true">All mapped</button>
+            <button type="button" id="mt-view-observed" aria-pressed="false">Observed only</button>
+          </div>
+          <div class="flt has-pop" id="mt-flt">
+            <button type="button" class="flt-btn" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-filter"/></svg>Filter
+              <span class="flt-n" hidden></span><svg class="ic car"><use href="#i-chev"/></svg></button>
+            <div class="pop flt-menu grp" role="menu" id="mt-flt-menu"></div>
+          </div>
+          <div class="flt-chips" id="mt-flt-chips" hidden></div>
+          <div class="mx-legend" aria-label="Evidence sources">
+            <span><i style="background:var(--cyan)"></i>ML mapping</span>
+            <span><i style="background:var(--purple)"></i>Honeypot activity</span>
+            <span><i style="border:1px dashed var(--txt3)"></i>Not observed</span>
+          </div>
+          <div class="mx-scroll-controls" id="mt-scroll-controls" role="group" aria-label="Scroll tactics" title="Scroll horizontally to view more tactics" hidden>
+            <span class="mx-scroll-hint" id="mt-scroll-hint" hidden></span>
+            <button type="button" class="btn btn-ghost btn-sm" id="mt-scroll-left" aria-label="Scroll tactics left" disabled>&larr;</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="mt-scroll-right" aria-label="Scroll tactics right" disabled>&rarr;</button>
+          </div>
+        </div>
+        <div class="mx-wrap" id="mt-matrix-wrap" tabindex="0" role="region" aria-label="ATT&CK tactics and techniques matrix"><div class="mitre-matrix" id="mt-matrix"><div class="empty">Loading…</div></div></div>
+      </div>
+
+      <!-- the two lists: replace the page until "Back" -->
+      <div class="drawer-bg" id="mt-bg"></div>
+      <aside class="drawer mt-drawer" id="mt-drawer" aria-hidden="true" aria-label="Technique list">
+        <div id="mt-list-view">
+        <div class="mt-drawer-head">
+          <div class="mt-list-title">
+            <button type="button" class="mt-back-button" id="mt-close" aria-label="Back to matrix" title="Back to matrix"><svg class="ic"><use href="#i-back"/></svg></button>
+            <div><div class="card-title">Technique list</div><div class="card-sub" id="mt-coverage"></div></div>
+          </div>
+        </div>
+        <div class="tabs" id="mt-tabs" role="tablist">
+          <button class="tab active" data-tab="observed" role="tab">Observed techniques <span class="tab-n" id="mt-n-obs">–</span></button>
+          <button class="tab" data-tab="unmapped" role="tab">Unmapped commands <span class="tab-n" id="mt-n-unm">–</span></button>
+        </div>
+        <div class="tab-panel active" data-tab="observed">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Technique</th><th>Tactic</th><th>Detection source</th><th>Source IPs</th><th>Events</th><th title="Time of the latest record mapped to this technique, across its source IPs">Last seen</th></tr></thead>
+            <tbody id="mt-body"></tbody>
+          </table></div>
+        </div>
+        <div class="tab-panel" data-tab="unmapped">
+          <div class="tbl-wrap"><table class="tbl">
+            <thead><tr><th>Command</th><th>Times</th><th>Source IPs</th><th title="Most recent time this command was entered in the honeypot">Last seen</th></tr></thead>
+            <tbody id="mt-unmapped"></tbody>
+          </table></div>
+        </div>
+        </div>
+        <dialog id="mt-technique-detail" class="mt-technique-dialog pd" aria-labelledby="mt-technique-title">
+          <div class="pd-head">
+            <div><div class="pd-eyebrow" id="mt-technique-id"></div><h2 class="pd-title" id="mt-technique-title"></h2><div class="pd-pills" id="mt-technique-pills"></div></div>
+            <button type="button" class="pd-x" id="mt-technique-close" aria-label="Close technique details" autofocus><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="pd-body">
+            <p class="mt-description" id="mt-technique-description"></p>
+            <div class="pd-stats" id="mt-technique-facts"></div>
+            <div class="pd-sec"><div class="pd-h">Detection evidence<span class="pd-count" id="mt-technique-evidence-count"></span></div><div class="pd-evid" id="mt-technique-evidence"></div>
+              <p class="mt-mapping-basis" id="mt-technique-basis"></p>
+            </div>
+            <details class="mt-source-section" id="mt-source-section"><summary><span>Source IPs</span><span id="mt-technique-ipn"></span></summary><div class="pd-ips" id="mt-technique-ips"></div><span class="mt-copy-status" id="mt-copy-status" role="status" aria-live="polite"></span></details>
+            <div class="mt-detail-footer"><a id="mt-technique-reference" class="card-link mt-reference-link" target="_blank" rel="noopener">View on MITRE ATT&amp;CK<svg class="ic"><use href="#i-ext"/></svg></a></div>
+          </div>
+        </dialog>
+      </aside>
+    </div>
